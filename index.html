@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="紅仕食品有限公司供授權管理人員使用的內部加密備份與資料還原工具。"><title>Hongshih Backup｜紅仕食品</title><style>*{box-sizing:border-box}body{margin:0;color:#2a2318;background:linear-gradient(135deg,#faf5e8,#e8d9aa);font:17px/1.85 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;min-height:100vh;overflow-wrap:anywhere}a{color:#982b22;text-underline-offset:3px}a:focus-visible{outline:3px solid #982b22;outline-offset:4px}.top{background:linear-gradient(120deg,#ac3021,#cf6647);color:white;border-bottom:4px solid #d4b75a}.top-inner{max-width:980px;margin:auto;padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.top a{color:white;text-decoration:none}.brand{font-weight:800}.top nav{display:flex;gap:24px;flex-wrap:wrap}.top nav a[aria-current=page]{text-decoration:underline}main{max-width:980px;margin:auto;padding:32px 24px}h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.3;margin:10px 0 16px}.eyebrow{font-weight:700;color:#982b22;font-size:.9rem}.summary{color:#655f53;margin:0 0 26px}.card{padding:clamp(18px,4vw,36px);background:#fffaf0;border:1px solid #c9a84c;border-radius:12px;box-shadow:0 10px 26px #2a231814}h2{font-size:1.2rem;color:#982b22;margin:0 0 12px}section+section{margin-top:24px;padding-top:24px;border-top:1px solid #dfcfaa}ul,ol{padding-left:24px}li+li{margin-top:8px}.notice{padding:14px 18px;background:#fffdf6;border-left:4px solid #982b22}.updated{color:#706855;font-size:.9rem}footer{max-width:980px;margin:auto;padding:12px 24px 36px;color:#655f53;font-size:.9rem}.skip{position:absolute;top:-100px;background:white;padding:10px}.skip:focus{top:0}@media(max-width:480px){body{font-size:16px}main{padding:24px 16px}.top-inner{padding:16px}.top nav{gap:18px}}</style></head>
+<body><a class="skip" href="#content">跳至主要內容</a><header class="top"><div class="top-inner"><a class="brand" href="https://www.hongshih.work/">紅仕食品有限公司</a><nav aria-label="Hongshih Backup"><a href="./" aria-current="page">工具說明</a><a href="./privacy.html">隱私權政策</a></nav></div></header>
+<main id="content"><p class="eyebrow">公司內部備份工具 · Hongshih Backup</p><h1>Hongshih Backup</h1><p class="summary">紅仕食品有限公司供授權管理人員使用的內部加密備份與資料還原工具。</p><article class="card"><p class="updated">最後更新：2026 年 12 月 17 日</p>
+  <p class="notice"><strong>本工具僅供公司授權管理人員使用。</strong>本頁是工具的公開說明，不提供一般訪客註冊、登入或存取公司備份的功能。</p>
+
+  <section>
+    <h2>工具用途與管理者</h2>
+    <p>Hongshih Backup 由紅仕食品有限公司管理，用於備份公司網站、客服與訂單系統等營運服務所需的資料及設定，並協助管理人員驗證資料能否還原。它不是面向一般使用者的 Google Drive 同步服務。</p>
+  </section>
+  <section>
+    <h2>如何運作</h2>
+    <ol>
+      <li><strong>製作備份：</strong>在公司管理的伺服器上製作資料庫與檔案備份，並將備份封裝加密。</li>
+      <li><strong>授權儲存：</strong>由管理人員親自在 Google 登入畫面授權，將加密備份存入指定的 Google Drive 備份資料夾。</li>
+      <li><strong>檢查還原：</strong>核對檔案完整性，並在隔離環境測試資料還原；測試不會主動對外發送營運通知。</li>
+      <li><strong>管理保留：</strong>依保留規則整理舊備份，並保護仍被保留備份依賴的執行環境映像。</li>
+    </ol>
+    <p>目前排程目標為每六小時執行一次。成功與否仍受伺服器、網路、授權及儲存服務狀態影響，並不保證每次排程必定完成。</p>
+  </section>
+  <section>
+    <h2>為何需要 Google Drive 權限</h2>
+    <p>Google Drive 用於儲存、讀取與核對加密備份，以及將符合清理條件的舊備份移至垃圾桶。備份資料夾不會因為使用本工具而自動公開或分享給其他人。</p>
+    <p>本工具目前使用的 Google Drive OAuth 權限範圍可允許存取授權帳號的較廣泛雲端硬碟內容；<strong>程式本身另外以指定資料夾及檔案清單限制備份操作</strong>，這不代表 Google 的授權範圍已縮限為單一資料夾。請僅由有權管理該備份帳號的人員授權。</p>
+    <p>本工具不要求管理人員將 Google 帳號密碼輸入本網站；Google 授權在 Google 的登入介面完成。</p>
+  </section>
+  <section>
+    <h2>資料保護與使用界線</h2>
+    <ul>
+      <li>備份內容在上傳前加密；資料解密私鑰不與加密備份一起上傳。</li>
+      <li>Google OAuth 憑證保存在受限制的伺服器設定中，不顯示於本頁，也不附在雲端備份中。</li>
+      <li>本工具不將透過 Google API 取得的資料用於廣告、資料販售或訓練 AI／機器學習模型。</li>
+      <li>通過資料還原測試不代表所有應用程式都已在全新主機完成災難復原驗收。</li>
+    </ul>
+    <p>完整的資料類型、保存、刪除與撤銷授權方式，請見 <a href="./privacy.html">Hongshih Backup 隱私權政策</a>。</p>
+  </section>
+  <section>
+    <h2>聯絡方式</h2>
+    <p>如需詢問授權、備份資料或隱私權問題，請聯絡紅仕食品有限公司：<a href="mailto:ralphchou30@gmail.com">ralphchou30@gmail.com</a>，或使用 <a href="https://www.hongshih.work/contact.html">公司聯絡頁</a>。請勿在來信中附上密碼、存取權杖、憑證或解密私鑰。</p>
+  </section></article></main>
+<footer>© 2026 紅仕食品有限公司 · <a href="./">工具說明</a> · <a href="./privacy.html">隱私權政策</a> · <a href="mailto:ralphchou30@gmail.com">聯絡管理者</a></footer></body></html>
